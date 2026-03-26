@@ -1,0 +1,72 @@
+services:
+
+  postgres:
+    image: postgres
+    restart: always
+    container_name: db-postgres
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: playground
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./data/pgdata:/var/lib/postgresql/data
+
+  mysql:
+    image: mysql:9.6
+    container_name: db-mysql
+    profiles: ["mysql"]
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: playground
+      MYSQL_USER: mysql
+      MYSQL_PASSWORD: secret
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./data/mysqldata:/var/lib/mysql
+
+  mongodb:
+    image: mongo:7
+    container_name: db-mongodb
+    profiles: ["mongodb"]
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./data/mongodata:/data/db
+
+  redis:
+    image: redis:7
+    container_name: db-redis
+    profiles: ["redis"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./data/redisdata:/data
+
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: db-mssql
+    profiles: ["mssql"]
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "StrongPassw0rd!"
+    ports:
+      - "1433:1433"
+    volumes:
+      - ./data/msdata:/var/opt/mssql
+
+  oracle:
+    image: gvenzl/oracle-xe:21-slim
+    container_name: db-oracle
+    profiles: ["oracle"]
+    platform: linux/amd64   # required for Mac M series
+    environment:
+      ORACLE_PASSWORD: oracle
+      ORACLE_DATABASE: secret
+    ports:
+      - "1521:1521"
+    volumes:
+      - ./data/oradata:/opt/oracle/oradata
